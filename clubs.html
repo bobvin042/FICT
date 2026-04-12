@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Clubs & Societies</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        sky: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Subtle hover lift for cards */
+        .club-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .club-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Top Bar with Social Media and Contacts -->
+    <div class="top-bar py-2 px-4 text-white text-sm bg-sky-600">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline"><i class="fas fa-phone-alt mr-2 text-gray-50"></i>+255 123 456 789</span>
+                <span class="hidden md:inline"><i class="fas fa-envelope mr-2 text-gray-50"></i>ict@rucu.ac.tz</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                <span class="hidden lg:inline ml-4 pl-4 border-l border-gray-600">
+                    <i class="fas fa-clock mr-2 text-sky-50"></i>Mon-Fri: 8AM-5PM
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-600 rounded-xl flex items-center justify-center shadow-lg pulse-glow">
+                        <img src="assets/rucuLogo.jpg" class="fas fa-laptop-code text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Faculty of ICT</h1>
+                        <p class="text-xs text-gray-600">Ruaha Catholic University</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                      <a href="staff.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Our Staff
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="programs.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Programs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#clubs" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Clubs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#competitions" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Competitions
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#research" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Research
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <button class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white px-6 py-2 rounded-lg font-medium transition transform hover:scale-105 shadow-lg">
+                        RuFPMS Login
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-xl lg:hidden z-50">
+            <div class="p-4">
+                <button id="closeMobileMenu" class="text-gray-700 mb-8">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="space-y-4">
+                    <a href="index.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Home</a>
+                    <a href="#about" class="block text-gray-700 hover:text-sky-600 font-medium py-2">About</a>
+                    <a href="staff.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">OurStaff</a>
+                    <a href="programs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Programs</a>
+                    <a href="clubs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Clubs</a>
+                    <a href="#competitions" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Competitions</a>
+                    <a href="#research" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Research</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Contact</a>
+                    <button class="w-full bg-sky-600 hover:bg-sky-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        RuFPMS Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Clubs Section -->
+        <section id="clubs" class="py-16 md:py-24 bg-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none">
+                <div class="absolute top-20 right-20 w-64 h-64 bg-sky-600 rounded-full"></div>
+                <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-600 rounded-full"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative">
+                <div class="text-center mb-16 scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Student Clubs & Societies</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Join vibrant communities that fuel your passion and enhance your skills</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-sky-400 to-purple-600 mx-auto rounded-full mt-4"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Programming Club -->
+                    <div class="club-card bg-gradient-to-br from-blue-50 to-sky-100 rounded-2xl p-6 shadow-lg scroll-animate border border-blue-100">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-sky-600 rounded-xl flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Programming Club</h3>
+                        <p class="text-gray-600 mb-4">Master various programming languages through workshops, coding challenges, and collaborative projects.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">Java</span>
+                            <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">C++</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>150+ Members</span>
+                            <button class="text-sky-600 hover:text-sky-700 font-medium text-sm flex items-center gap-1 group">
+                                Join <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI & ML Club (Added to fill grid) -->
+                    <div class="club-card bg-gradient-to-br from-purple-50 to-indigo-100 rounded-2xl p-6 shadow-lg scroll-animate border border-purple-100" style="transition-delay: 0.1s;">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-brain text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">AI & Machine Learning</h3>
+                        <p class="text-gray-600 mb-4">Dive deep into neural networks, data analysis, and build intelligent systems that solve real-world problems.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-purple-200 text-purple-700 rounded-full text-xs">TensorFlow</span>
+                            <span class="px-3 py-1 bg-purple-200 text-purple-700 rounded-full text-xs">Python</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>85+ Members</span>
+                            <button class="text-purple-600 hover:text-purple-700 font-medium text-sm flex items-center gap-1 group">
+                                Join <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Cybersecurity Club -->
+                    <div class="club-card bg-gradient-to-br from-red-50 to-orange-100 rounded-2xl p-6 shadow-lg scroll-animate border border-red-100" style="transition-delay: 0.2s;">
+                        <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-shield-alt text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Cybersecurity Club</h3>
+                        <p class="text-gray-600 mb-4">Learn ethical hacking, network security, and protect digital assets from cyber threats.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-red-200 text-red-700 rounded-full text-xs">Ethical Hacking</span>
+                            <span class="px-3 py-1 bg-red-200 text-red-700 rounded-full text-xs">Cryptography</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>120+ Members</span>
+                            <button class="text-red-600 hover:text-red-700 font-medium text-sm flex items-center gap-1 group">
+                                Join <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Networking Club -->
+                    <div class="club-card bg-gradient-to-br from-green-50 to-teal-100 rounded-2xl p-6 shadow-lg scroll-animate border border-green-100" style="transition-delay: 0.3s;">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-network-wired text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Networking Club</h3>
+                        <p class="text-gray-600 mb-4">Master network design, administration, and troubleshooting for modern IT infrastructure.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-green-200 text-green-700 rounded-full text-xs">CCNA</span>
+                            <span class="px-3 py-1 bg-green-200 text-green-700 rounded-full text-xs">Cloud</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>90+ Members</span>
+                            <button class="text-green-600 hover:text-green-700 font-medium text-sm flex items-center gap-1 group">
+                                Join <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Web Development Club (Added to fill grid) -->
+                    <div class="club-card bg-gradient-to-br from-yellow-50 to-amber-100 rounded-2xl p-6 shadow-lg scroll-animate border border-yellow-100" style="transition-delay: 0.4s;">
+                        <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-xl flex items-center justify-center mb-4 shadow-md">
+                            <i class="fas fa-laptop-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Web Development Club</h3>
+                        <p class="text-gray-600 mb-4">Build modern, responsive websites and applications using the latest frontend and backend technologies.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-yellow-200 text-yellow-800 rounded-full text-xs">React</span>
+                            <span class="px-3 py-1 bg-yellow-200 text-yellow-800 rounded-full text-xs">Node.js</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>110+ Members</span>
+                            <button class="text-amber-600 hover:text-amber-700 font-medium text-sm flex items-center gap-1 group">
+                                Join <span class="group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ICT Club Leaders Section -->
+        <section id="club-leaders" class="py-16 md:py-24 bg-gradient-to-br from-sky-50 via-white to-blue-50 relative overflow-hidden">
+            <!-- Animated Background Elements -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute -top-40 -right-40 w-80 h-80 bg-sky-200 rounded-full opacity-20 blur-3xl animate-pulse"></div>
+                <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-200 rounded-full opacity-20 blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-sky-100 rounded-full opacity-10 blur-3xl"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-16 scroll-animate">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-sky-600 rounded-full mb-4 shadow-lg shadow-sky-600/30">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-sky-600 to-blue-600 bg-clip-text text-transparent mb-4">
+                        ICT Club Leadership
+                    </h2>
+                    <p class="text-gray-600 max-w-3xl mx-auto text-lg">
+                        Meet the dedicated student leaders and faculty supervisors driving innovation and excellence in our ICT community
+                    </p>
+                </div>
+
+                <!-- Main ICT Club Executive Committee -->
+                <div class="mb-20 scroll-animate">
+                    <div class="text-center mb-10">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Main ICT Club Executive Committee</h3>
+                        <div class="w-24 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto rounded-full"></div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <!-- Chairman -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <!-- Replaced asset with placeholder -->
+                                            <img src="assets/17110032617985.jpg" alt="Karim Katundu" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-crown text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Karim Katundu</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Faculty Representative (FR)</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Leadership</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BSc SE</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram-square text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Vice Chairman -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <img src="assets/pexels-delot-18471488.jpg" alt="Fuzail Ekbal" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-user-tie text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Fuzail Ekbal</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Chairman</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Operations</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BSc SE</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Secretary -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <img src="assets/17295132437906.jpg" alt="Abel Emil Joseph" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-pen text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Abel Emil Joseph</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Secretary</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Documentation</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BCS</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assistant Secretary -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <img src="assets/17756398925500.jpg" alt="Italange Mpiguzi" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-file-alt text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Italange Mpiguzi</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Clubs Coordinator</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Records</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BSc SE</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Treasurer -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <img src="assets/17292669035434.jpg" alt="Sumaya Halifa Gwandi" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-coins text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Sumaya Halifa Gwandi</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Treasurer</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Finance</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BCS</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Assistant Treasurer -->
+                        <div class="group relative">
+                            <div class="absolute inset-0 bg-gradient-to-r from-sky-400 to-blue-500 rounded-2xl blur-lg opacity-40 group-hover:opacity-60 transition duration-300"></div>
+                            <div class="relative bg-white rounded-2xl shadow-xl overflow-hidden transform transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col">
+                                <div class="h-32 bg-gradient-to-r from-sky-500 to-sky-600 relative shrink-0">
+                                    <div class="absolute -bottom-12 left-1/2 transform -translate-x-1/2">
+                                        <div class="relative">
+                                            <img src="assets/17295132437906.jpg" alt="Janeth V Kaneno" class="w-24 h-24 rounded-full border-4 border-white shadow-lg object-cover">
+                                            <div class="absolute bottom-0 right-0 w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center border-2 border-white">
+                                                <i class="fas fa-receipt text-white text-xs"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-14 pb-6 px-6 text-center flex-grow flex flex-col justify-end">
+                                    <h4 class="text-xl font-bold text-gray-800 mb-1">Janeth V Kaneno</h4>
+                                    <p class="text-sky-600 font-semibold mb-3">Assistant Coordinator</p>
+                                    <div class="flex justify-center space-x-2 mb-4">
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">Coordinating</span>
+                                        <span class="px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-xs font-medium">BSc CS</span>
+                                    </div>
+                                    <div class="flex justify-center space-x-3">
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fab fa-instagram text-sm"></i>
+                                        </a>
+                                        <a href="#" class="w-8 h-8 bg-sky-100 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                            <i class="fas fa-envelope text-sm"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Individual Club Leaders -->
+                <div class="scroll-animate">
+                    <div class="text-center mb-12">
+                        <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Individual Club Leadership</h3>
+                        <div class="w-24 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto rounded-full"></div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Programming Club Leaders -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl border border-gray-100">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-sky-200">
+                                    <i class="fas fa-code text-white"></i>
+                                </div>
+                                <h4 class="text-2xl font-bold text-gray-800">Programming Club</h4>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17290719567116.jpg" alt="Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Albano Makaya</p>
+                                        <p class="text-sky-600 text-sm">Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17292669035434.jpg" alt="Vice Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Isack Christopher Mponzi</p>
+                                        <p class="text-sky-600 text-sm">Vice Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/pass1.jpg" alt="Supervisor" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Dr. Juma Rugina</p>
+                                        <p class="text-sky-600 text-sm">Faculty Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI & ML Club Leaders -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl border border-gray-100">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-sky-200">
+                                    <i class="fas fa-brain text-white"></i>
+                                </div>
+                                <h4 class="text-2xl font-bold text-gray-800">AI & Machine Learning Club</h4>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17304643168205.jpg" alt="Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Venance Zakayo</p>
+                                        <p class="text-sky-600 text-sm">Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17756398925500.jpg" alt="Vice Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Mohamed Chang'a</p>
+                                        <p class="text-sky-600 text-sm">Vice Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17290719567116.jpg" alt="Supervisor" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Mr. Abdallah Ali Haji</p>
+                                        <p class="text-sky-600 text-sm">Faculty Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cybersecurity Club Leaders -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl border border-gray-100">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-sky-200">
+                                    <i class="fas fa-network-wired text-white"></i>
+                                </div>
+                                <h4 class="text-2xl font-bold text-gray-800">Cybersecurity Club</h4>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17295132437906.jpg" alt="Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Ebrania Meshack Kihombo</p>
+                                        <p class="text-sky-600 text-sm">Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17304643168205.jpg" alt="Vice Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Angela Juma</p>
+                                        <p class="text-sky-600 text-sm">Vice Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17304643168205.jpg" alt="Supervisor" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Mr. Julius Mpagama</p>
+                                        <p class="text-sky-600 text-sm">Faculty Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PC Maintenance Club Leaders -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl border border-gray-100">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-sky-200">
+                                    <i class="fas fa-tools text-white"></i>
+                                </div>
+                                <h4 class="text-2xl font-bold text-gray-800">PC Maintenance & Networking Club</h4>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17292669035434.jpg" alt="Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Nathanael J Stephano</p>
+                                        <p class="text-sky-600 text-sm">Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17304643168205.jpg" alt="Vice Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Nathanael J Stephano</p>
+                                        <p class="text-sky-600 text-sm">Vice Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/pass1.jpg" alt="Supervisor" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Mr. Lusekelo Kibona</p>
+                                        <p class="text-sky-600 text-sm">Faculty Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Web Development Club Leaders (Added) -->
+                        <div class="bg-white rounded-2xl shadow-xl p-8 transform transition-all duration-300 hover:shadow-2xl border border-gray-100">
+                            <div class="flex items-center mb-6">
+                                <div class="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mr-4 shadow-lg shadow-sky-200">
+                                    <i class="fas fa-laptop-code text-white"></i>
+                                </div>
+                                <h4 class="text-2xl font-bold text-gray-800">Web Development Club</h4>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17304643168205.jpg" alt="Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Jane Doe</p>
+                                        <p class="text-sky-600 text-sm">Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/17756398925500.jpg" alt="Vice Chairperson" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">John Smith</p>
+                                        <p class="text-sky-600 text-sm">Vice Chairperson</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4 p-4 bg-sky-50 rounded-xl hover:bg-sky-100 transition">
+                                    <img src="assets/pass3.jpg" alt="Supervisor" class="w-16 h-16 rounded-full border-2 border-sky-600 object-cover">
+                                    <div>
+                                        <p class="font-semibold text-gray-800">Ms. Sarah Tech</p>
+                                        <p class="text-sky-600 text-sm">Faculty Supervisor</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i class="fas fa-university text-2xl text-sky-500"></i>
+                        <span class="font-bold text-xl">Faculty<span class="text-sky-500">ICT</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Empowering the next generation of tech leaders through excellence in teaching and research.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-sky-400 transition">About Us</a></li>
+                        <li><a href="#clubs" class="hover:text-sky-400 transition">Clubs</a></li>
+                        <li><a href="#club-leaders" class="hover:text-sky-400 transition">Leadership</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact Us</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-map-marker-alt w-5 text-sky-500"></i> ICT Block, University Campus</li>
+                        <li><i class="fas fa-envelope w-5 text-sky-500"></i> info@faculty-ict.ac.tz</li>
+                        <li><i class="fas fa-phone w-5 text-sky-500"></i> +255 123 456 789</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Newsletter</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg w-full focus:outline-none focus:ring-1 focus:ring-sky-500 border border-gray-700">
+                        <button class="bg-sky-600 px-4 py-2 rounded-r-lg hover:bg-sky-700 transition"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+                &copy; 2023 Faculty of ICT. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- JavaScript logic -->
+   
+    <script src="index.js"></script>
+</body>
+</html>

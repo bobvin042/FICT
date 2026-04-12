@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty of ICT - Ruaha Catholic University</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Preloader -->
+  
+
+    <!-- Top Bar with Social Media and Contacts -->
+    <div class="top-bar py-2 px-4 text-white text-sm bg-sky-600">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline"><i class="fas fa-phone-alt mr-2 text-gray-50"></i>+255 123 456 789</span>
+                <span class="hidden md:inline"><i class="fas fa-envelope mr-2 text-gray-50"></i>ict@rucu.ac.tz</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                <span class="hidden lg:inline ml-4 pl-4 border-l border-gray-600">
+                    <i class="fas fa-clock mr-2 text-sky-50"></i>Mon-Fri: 8AM-5PM
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-600 rounded-xl flex items-center justify-center shadow-lg pulse-glow">
+                        <img src="assets/rucuLogo.jpg" class="fas fa-laptop-code text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Faculty of ICT</h1>
+                        <p class="text-xs text-gray-600">Ruaha Catholic University</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                      <a href="staff.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Our Staff
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="programs.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Programs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="clubs.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Clubs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#competitions" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Competitions
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#research" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Research
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <button class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white px-6 py-2 rounded-lg font-medium transition transform hover:scale-105 shadow-lg">
+                        RuFPMS Login
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-xl lg:hidden z-50">
+            <div class="p-4">
+                <button id="closeMobileMenu" class="text-gray-700 mb-8">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="space-y-4">
+                    <a href="#home" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Home</a>
+                    <a href="#about" class="block text-gray-700 hover:text-sky-600 font-medium py-2">About</a>
+                    <a href="staff.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">OurStaff</a>
+                    <a href="programs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Programs</a>
+                    <a href="clubs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Clubs</a>
+                    <a href="#competitions" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Competitions</a>
+                    <a href="#research" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Research</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Contact</a>
+                    <button class="w-full bg-sky-600 hover:bg-sky-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        RuFPMS Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="relative h-screen overflow-hidden">
+        <div class="particles" id="particles"></div>
+        <div class="hero-carousel flex h-full" id="heroCarousel">
+            <!-- Slide 1 -->
+            <div class="min-w-full h-full relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-sky-600 to-blue-800 opacity-90"></div>
+                <img src="assets/pexels-kindelmedia-8566464.jpg" alt="Hero" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-center text-white px-4 max-w-4xl">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6 float-animation">Welcome to Faculty of ICT</h2>
+                        <p class="text-xl md:text-2xl mb-8 opacity-90">Empowering Tomorrow's Technology Leaders Today</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="bg-white text-sky-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-xl">
+                                Explore Programs
+                            </button>
+                            <button class="glass-effect text-white hover:bg-white hover:bg-opacity-20 px-8 py-3 rounded-lg font-semibold transition">
+                                Virtual Tour
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="min-w-full h-full relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 opacity-90"></div>
+                <img src="assets/pexels-jakubzerdzicki-25928514.jpg" alt="Hero" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-center text-white px-4 max-w-4xl">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6">Innovation & Excellence</h2>
+                        <p class="text-xl md:text-2xl mb-8">Join Our Community of Tech Innovators</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="bg-white text-purple-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-xl">
+                                Apply Now
+                            </button>
+                            <button class="glass-effect text-white hover:bg-white hover:bg-opacity-20 px-8 py-3 rounded-lg font-semibold transition">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="min-w-full h-full relative">
+                <div class="absolute inset-0 bg-gradient-to-br from-green-600 to-teal-600 opacity-90"></div>
+                <img src="assets/pexels-kindelmedia-8566470.jpg" alt="Hero" class="w-full h-full object-cover">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="text-center text-white px-4 max-w-4xl">
+                        <h2 class="text-4xl md:text-6xl font-bold mb-6">Research & Development</h2>
+                        <p class="text-xl md:text-2xl mb-8">Leading Digital Transformation in Africa</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="bg-white text-green-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-xl">
+                                View Research
+                            </button>
+                            <button class="glass-effect text-white hover:bg-white hover:bg-opacity-20 px-8 py-3 rounded-lg font-semibold transition">
+                                Collaborate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button id="prevSlide" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="nextSlide" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-3 rounded-full transition">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        
+        <!-- Carousel Indicators -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <button class="carousel-indicator w-3 h-3 bg-white rounded-full transition"></button>
+            <button class="carousel-indicator w-3 h-3 bg-white bg-opacity-50 rounded-full transition"></button>
+            <button class="carousel-indicator w-3 h-3 bg-white bg-opacity-50 rounded-full transition"></button>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="py-16 bg-gradient-to-br from-sky-600 to-blue-700 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 w-40 h-40 bg-white rounded-full"></div>
+            <div class="absolute bottom-10 right-10 w-60 h-60 bg-white rounded-full"></div>
+            <div class="absolute top-1/2 left-1/3 w-32 h-32 bg-white rounded-full"></div>
+        </div>
+        <div class="container mx-auto px-4 relative">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-white text-center">
+                <div class="scroll-animate">
+                    <i class="fas fa-users text-4xl mb-4"></i>
+                    <div class="text-4xl font-bold counter" data-target="1500">0</div>
+                    <p class="text-lg mt-2">Students</p>
+                </div>
+                <div class="scroll-animate">
+                    <i class="fas fa-chalkboard-teacher text-4xl mb-4"></i>
+                    <div class="text-4xl font-bold counter" data-target="50">0</div>
+                    <p class="text-lg mt-2">Faculty Members</p>
+                </div>
+                <div class="scroll-animate">
+                    <i class="fas fa-graduation-cap text-4xl mb-4"></i>
+                    <div class="text-4xl font-bold counter" data-target="3000">0</div>
+                    <p class="text-lg mt-2">Alumni</p>
+                </div>
+                <div class="scroll-animate">
+                    <i class="fas fa-laptop-code text-4xl mb-4"></i>
+                    <div class="text-4xl font-bold counter" data-target="25">0</div>
+                    <p class="text-lg mt-2">Programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">
+                        Leading <span class="gradient-text">ICT Education</span> in Tanzania
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        The Faculty of ICT at Ruaha Catholic University is a premier institution dedicated to excellence in technology education, research, and innovation. We prepare students to become leaders in the digital age.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-sky-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Industry-Aligned Curriculum</h4>
+                                <p class="text-gray-600">Programs designed with input from leading tech companies</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-sky-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">State-of-the-Art Facilities</h4>
+                                <p class="text-gray-600">Modern labs, high-speed internet, and cutting-edge equipment</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-check-circle text-sky-600 mt-1 mr-3"></i>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Research Excellence</h4>
+                                <p class="text-gray-600">Contributing to technological advancement in Africa</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-lg">
+                        Learn More About Us
+                    </button>
+                </div>
+                <div class="scroll-animate">
+                    <div class="relative">
+                        <img src="assets/01KGC6F45V5MGNX0SB35PRWQ2M (1).png" alt="About" class="rounded-2xl shadow-2xl">
+                        <div class="absolute -bottom-6 -right-6 bg-gradient-to-br from-sky-500 to-sky-600 text-white p-6 rounded-2xl shadow-xl">
+                            <div class="text-3xl font-bold">15+</div>
+                            <div class="text-sm">Years of Excellence</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+               <!-- Dean's Welcome Message Section -->
+        <section id="deas-message" class="py-12 md:py-16 bg-gradient-to-br from-slate-50 via-sky-50 to-white relative overflow-hidden">
+            <!-- Decorative Background Elements -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-sky-200 rounded-full blur-3xl opacity-20 -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-blue-200 rounded-full blur-3xl opacity-20 translate-x-1/2 translate-y-1/2"></div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-8 scroll-animate">
+                    <span class="inline-block px-3 py-1 bg-sky-100 text-sky-600 rounded-full text-xs font-bold mb-3 uppercase tracking-wider">Leadership</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Dean's Welcome Message</h2>
+                    <div class="w-16 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto rounded-full"></div>
+                </div>
+                
+                <!-- THE COMPACT CARD STARTS HERE -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden max-w-5xl mx-auto transform transition-all duration-500 hover:shadow-2xl hover:scale-[1.005] scroll-animate border border-sky-100">
+                    <div class="grid md:grid-cols-2 gap-0">
+                        <!-- Image Side -->
+                        <!-- FIX: Reduced min-h-[500px] to min-h-[350px] to drastically cut height -->
+                        <div class="relative h-full min-h-[250px] md:min-h-[350px]">
+                            <img src="assets/pass1.jpg" alt="Dean" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            
+                            <!-- Decorative Quote Icon -->
+                            <!-- FIX: Reduced size of icon and container slightly to fit compact card -->
+                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-sm p-3 rounded-full border border-white/30 shadow-lg">
+                                <i class="fas fa-quote-left text-2xl text-sky-500 opacity-90"></i>
+                            </div>
+                            
+                            <!-- Name Tag -->
+                            <div class="absolute bottom-4 left-4 bg-sky-600/90 backdrop-blur-md px-5 py-2 rounded-xl border border-sky-400/30">
+                                <h4 class="text-white font-bold text-base">Rev. Benedict Nyoni (PhD)</h4>
+                                <p class="text-sky-100 text-[10px] uppercase tracking-wide">Dean, Faculty of ICT</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Content Side -->
+                        <!-- FIX: Reduced padding from p-12 to p-8 (and p-6 on mobile) -->
+                        <div class="p-6 md:p-8 flex flex-col justify-center">
+                            <div class="mb-4">
+                                <!-- FIX: Reduced heading size from text-3xl to text-2xl -->
+                                <h3 class="text-xl md:text-2xl font-bold text-gray-800 mb-1">A Warm Welcome to the Future of Technology</h3>
+                                <p class="text-sky-600 text-sm font-medium mb-4">Dean, Faculty of ICT</p>
+                            </div>
+                            
+                            <div class="relative pl-5 border-l-2 border-sky-600 mb-6">
+                                <!-- FIX: Reduced quote text size and leading -->
+                                <p class="text-gray-700 text-sm md:text-base leading-relaxed italic">
+                                    "Welcome to the Faculty of ICT at Ruaha Catholic University. We are committed to nurturing the next generation of technology leaders who will drive innovation and development in Tanzania and beyond. Our curriculum is designed to bridge the gap between theoretical knowledge and practical application, ensuring our graduates are industry-ready from day one."
+                                </p>
+                                <!-- FIX: Reduced decorative dot size -->
+                                <div class="absolute -top-1.5 -left-1.5 w-2.5 h-2.5 bg-sky-600 rounded-full"></div>
+                            </div>
+                            
+                            <!-- FIX: Reduced list spacing and icon size -->
+                            <div class="space-y-2 mb-5">
+                                
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <i class="fas fa-users text-sky-600 w-5 text-xs"></i>
+                                    <span>Dedicated to student success & innovation</span>
+                                </div>
+                                <div class="flex items-center text-gray-600 text-sm">
+                                    <i class="fas fa-globe-africa text-sky-600 w-5 text-xs"></i>
+                                    <span>Leading ICT education in Tanzania</span>
+                                </div>
+                            </div>
+                            
+                            <!-- FIX: Reduced top margin and icon size -->
+                            <div class="mt-2 pt-2 border-t border-gray-100">
+                                <p class="text-xs text-gray-500 mb-2">Connect with the Dean</p>
+                                <div class="flex space-x-3">
+                                    <a href="#" class="w-4 h-4 bg-sky-50 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110">
+                                        <i class="fab fa-linkedin-in text-sky-600 text-sm"></i>
+                                    </a>
+                                    <a href="#" class="w-4 h-4 bg-sky-50 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110">
+                                        <i class="fas fa-envelope text-sky-600 text-sm"></i>
+                                    </a>
+                                    <a href="#" class="w-4 h-4 bg-sky-50 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110">
+                                        <i class="fab fa-twitter text-sky-600 text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+              
+            </div>
+        </section>
+  
+    
+    <!-- CSS for Half-Circle Images -->
+  
+    
+    <!-- Programs Section -->
+    <section id="programs" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Programs</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive programs designed to meet the demands of the digital economy</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-sky-600 flex items-center justify-center">
+                        <img src="assets/pexels-delot-18471488.jpg" class="mb-3"></img>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mt-6 mb-3">Bachelor of Computer Science</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive program covering software development, algorithms, and computer systems.</p>
+                        <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>3 Years Program</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>Accredited by TCU</li>
+                        </ul>
+                        <button class="w-full bg-sky-600 hover:bg-sky-700 text-white py-2 rounded-lg transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate" style="animation-delay: 0.1s;">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+                        <img src="assets/pexels-naboth-otieno-83498565-19805876.jpg" class=""></img>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mt-3 mb-3">Bachelor of Software Engineering</h3>
+                        <p class="text-gray-600 mb-4">Focus on information systems, network administration, and IT management.</p>
+                        <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>4 Years Program</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>Industry Internships</li>
+                        </ul>
+                        <button class="w-full bg-sky-600 hover:bg-sky-700 text-white py-2 rounded-lg transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate" style="animation-delay: 0.2s;">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                        <img src="assets/pexels-kindelmedia-8566470.jpg" class=""></img>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 my-6">Diploma in AI & Data Science</h3>
+                        <p class="text-gray-600 mb-4">Cutting-edge program in machine learning, AI, and big data analytics.</p>
+                        <ul class="text-sm text-gray-600 space-y-2 mb-4">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>2 Years Program</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i>Research Opportunities</li>
+                        </ul>
+                        <button class="w-full bg-sky-600 hover:bg-sky-700 text-white py-2 rounded-lg transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Faculty Staff Section -->
+        <section id="faculty-staff" class="py-6 md:py-6 bg-white relative -mt-10 rounded-t-3xl shadow-[0_-10px_40px_rgba(0,0,0,0.05)] z-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Meet Our Leadership Team</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Dedicated professionals guiding your academic journey</p>
+                    <div class="w-24 h-1 bg-gradient-to-r from-sky-400 to-sky-600 mx-auto rounded-full mt-4 mb-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20 mb-20">
+                    
+                    <!-- Dean -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            DEAN
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <!-- Full Circle Image -->
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl mx-auto group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass1.jpg" alt="Dean" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Rev. Benedict Nyoni (PhD)</h3>
+                            <p class="text-sky-600 font-medium">Dean, Faculty of ICT</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Rev. Benedict Nyoni (PhD)')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Rev. Benedict Nyoni (PhD)')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HoD Computer Science -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate" style="transition-delay: 0.1s;">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            HEAD OF DEPT
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl mx-auto group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass1.jpg" alt="HoD CS" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Dr. Dani Mfungo</h3>
+                            <p class="text-sky-600 font-medium">Head of Department, Computer Science</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Dr. Dani Mfungo')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Dr. Dani Mfungo')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HoD Environmental Health Sciences -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate" style="transition-delay: 0.2s;">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            HEAD OF DEPT
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl mx-auto group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass2.jpg" alt="HoD Env Health" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Dr. Benard Mwakisunga</h3>
+                            <p class="text-sky-600 font-medium">Head of Department, Env. Health Sciences</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Dr. Benard Mwakisunga')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Dr. Benard Mwakisunga')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- HoD Environmental Health Sciences -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate" style="transition-delay: 0.2s;">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            HEAD OF DEPT
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl mx-auto group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass3.jpg" alt="HoD Env Health" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Dr. Sara Mkango</h3>
+                            <p class="text-sky-600 font-medium">Head of Department, Mathematics and Natural Sciences</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Dr. Sara Mkango')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Dr. Sara Mkango')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Faculty Exam Coordinator -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate" style="transition-delay: 0.3s;">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            COORDINATOR
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass2.jpg" alt="Exam Coordinator" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Mr. Logatho Mwolokujova</h3>
+                            <p class="text-sky-600 font-medium">Faculty Exam Coordinator</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Mr. Logatho Mwolokujova')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Mr. Logatho Mwolokujova')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FPT & Final Year Project Coordinator -->
+                    <div class="group relative bg-white rounded-2xl shadow-lg border border-sky-100 hover:border-sky-300 hover:shadow-2xl transition-all duration-300 scroll-animate" style="transition-delay: 0.4s;">
+                        <div class="absolute top-0 right-0 bg-sky-600 text-white px-4 py-1 rounded-bl-xl text-xs font-bold z-10">
+                            COORDINATOR
+                        </div>
+                        <div class="p-6 pt-16 text-center relative">
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-sky-600 shadow-xl mx-auto group-hover:scale-105 transition-transform duration-300 z-20 bg-white">
+                                <img src="assets/pass1.jpg" alt="FYP Coordinator" class="w-full h-full object-cover">
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mt-14 group-hover:text-sky-700 transition-colors">Mr. Lusekelo Kibona</h3>
+                            <p class="text-sky-600 font-medium">FPT & Final Year Project Coordinator</p>
+                            <div class="flex justify-center space-x-3 mt-4">
+                                <a href="#" onclick="showContactToast('Mr. Lusekelo Kibona')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fab fa-linkedin-in text-sky-600 group-hover:text-white"></i>
+                                </a>
+                                <a href="#" onclick="showContactToast('Mr. Lusekelo Kibona')" class="w-8 h-8 bg-sky-50 rounded-full flex items-center justify-center hover:bg-sky-600 hover:text-white transition transform hover:scale-110 shadow-sm">
+                                    <i class="fas fa-envelope text-sky-600 group-hover:text-white"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+            
+                </div>
+                </section>
+
+    <!-- Clubs Section -->
+    <section id="clubs" class="py-10 md:py-6 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-20 right-20 w-64 h-64 bg-sky-600 rounded-full"></div>
+            <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-600 rounded-full"></div>
+        </div>
+        <div class="container mx-auto px-4 relative">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Student Clubs & Societies</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Join vibrant communities that fuel your passion and enhance your skills</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Programming Club -->
+                <div class="club-card bg-gradient-to-br from-blue-50 to-sky-100 rounded-2xl p-6 shadow-lg scroll-animate">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-sky-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-code text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Programming Club</h3>
+                    <p class="text-gray-600 mb-4">Master various programming languages through workshops, coding challenges, and collaborative projects.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">Java</span>
+                        <span class="px-3 py-1 bg-blue-200 text-blue-700 rounded-full text-xs">C++</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>150+ Members</span>
+                        <button class="text-sky-600 hover:text-sky-700 font-medium text-sm">Join →</button>
+                    </div>
+                </div>
+
+                <!-- AI & ML Club -->
+           
+
+                <!-- Cybersecurity Club -->
+                <div class="club-card bg-gradient-to-br from-red-50 to-orange-100 rounded-2xl p-6 shadow-lg scroll-animate" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-orange-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Cybersecurity Club</h3>
+                    <p class="text-gray-600 mb-4">Learn ethical hacking, network security, and protect digital assets from cyber threats.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-red-200 text-red-700 rounded-full text-xs">Ethical Hacking</span>
+                        <span class="px-3 py-1 bg-red-200 text-red-700 rounded-full text-xs">Cryptography</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>120+ Members</span>
+                        <button class="text-red-600 hover:text-red-700 font-medium text-sm">Join →</button>
+                    </div>
+                </div>
+
+                <!-- Networking Club -->
+                <div class="club-card bg-gradient-to-br from-green-50 to-teal-100 rounded-2xl p-6 shadow-lg scroll-animate" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-600 rounded-xl flex items-center justify-center mb-4">
+                        <i class="fas fa-network-wired text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Networking & Maintenance Club</h3>
+                    <p class="text-gray-600 mb-4">Master network design, administration, and troubleshooting for modern IT infrastructure.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 bg-green-200 text-green-700 rounded-full text-xs">CCNA</span>
+                        <span class="px-3 py-1 bg-green-200 text-green-700 rounded-full text-xs">Cloud</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-gray-500"><i class="fas fa-users mr-1"></i>90+ Members</span>
+                        <button class="text-green-600 hover:text-green-700 font-medium text-sm">Join →</button>
+                    </div>
+                </div>
+
+          
+
+                <!-- Web Development Club -->
+           
+            </div>
+        </div>
+    </section>
+
+    <!-- Competitions Section -->
+    <section id="competitions" class="py-10 md:py-6 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Competitions & Achievements</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Excelling in national and international technology competitions</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- TCRA Cyber Security Champion -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate relative">
+                    <div class="competition-badge absolute top-4 right-4 text-white px-3 py-1 rounded-full text-xs font-bold z-10">
+                        CHAMPION
+                    </div>
+                    <img src="assets/pexels-jakubzerdzicki-25928514.jpg" alt="TCRA Competition" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">TCRA Cyber Security Championship</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">National champions in cybersecurity, defending against real-world cyber threats.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-trophy text-yellow-500 mr-1"></i>1st Place 2023</span>
+                            <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Hackathon -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate" style="animation-delay: 0.1s;">
+                    <div class="absolute top-4 right-4 bg-purple-600 text-white px-3 py-1 rounded-full text-xs font-bold z-10">
+                        FINALIST
+                    </div>
+                    <img src="assets/mm.jpg" alt="AI Hackathon" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-brain text-purple-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Tanzania AI Hackathon</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Developed innovative AI solution for agricultural disease detection.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-medal text-gray-400 mr-1"></i>Top 5 2023</span>
+                            <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Developer Challenge -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover scroll-animate" style="animation-delay: 0.2s;">
+                    <div class="absolute top-4 right-4 bg-green-600 text-white px-3 py-1 rounded-full text-xs font-bold z-10">
+                        WINNER
+                    </div>
+                    <img src="assets/pexels-dkomov-34803997.jpg" alt="Google Challenge" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fab fa-google text-green-600 text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Google Developer Challenge</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Winning mobile app solution for local business digitalization.</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500"><i class="fas fa-award text-green-500 mr-1"></i>1st Place 2023</span>
+                            <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Microsoft Imagine Cup -->
+             
+
+                <!-- Huawei ICT Competition -->
+               
+            
+
+                <!-- Local Innovation Challenge -->
+              
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Projects Showcase -->
+    <section class="py-10 md:py-6 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Student Projects</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Innovative solutions developed by our talented students</p>
+            </div>
+            
+            <div class="relative">
+                <div class="flex overflow-hidden" id="projectsCarousel">
+                    <div class="min-w-full md:min-w-0 md:w-1/3 px-4">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <img src="assets/pexels-tessy-agbonome-521343232-19957215.jpg" alt="Project" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">E-Health Platform</h3>
+                                <p class="text-gray-600 text-sm mb-4">Telemedicine solution connecting patients with doctors remotely</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">Web & Mobile App</span>
+                                    <a href="#" class="text-sky-600 hover:text-sky-700 font-medium text-sm">View →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full md:min-w-0 md:w-1/3 px-4">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <img src="assets/download.jpg" alt="Project" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">IRUWASA Smart Meter</h3>
+                                <p class="text-gray-600 text-sm mb-4">IoT-based monitoring and automation for agriculture</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">IoT & AI</span>
+                                    <a href="#" class="text-sky-600 hover:text-sky-700 font-medium text-sm">View →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="min-w-full md:min-w-0 md:w-1/3 px-4">
+                        <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover">
+                            <img src="assets/pexels-jakubzerdzicki-32396586.jpg" alt="Project" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">FinTech Solution</h3>
+                                <p class="text-gray-600 text-sm mb-4">Digital payment and financial management platform</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs text-gray-500">Blockchain</span>
+                                    <a href="#" class="text-sky-600 hover:text-sky-700 font-medium text-sm">View →</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="prevProject" class="absolute left-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
+                    <i class="fas fa-chevron-left text-gray-600"></i>
+                </button>
+                <button id="nextProject" class="absolute right-0 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
+                    <i class="fas fa-chevron-right text-gray-600"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+        
+
+    <!-- Enhanced Carousel Section with Spider Web Animation -->
+<section id="carousel" class="relative py-20 overflow-hidden bg-gradient-to-br from-slate-900 via-sky-900 to-slate-900">
+    <!-- Animated Spider Web Background -->
+    <div class="absolute inset-0 pointer-events-none">
+        <!-- SVG Spider Web Animation -->
+        <svg class="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="webGradient">
+                    <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:0.8" />
+                    <stop offset="100%" style="stop-color:#0284c7;stop-opacity:0.2" />
+                </radialGradient>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                    <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+            
+            <!-- Spider Web Lines -->
+            <g class="spider-web" transform="translate(50%, 50%)">
+                <!-- Radial lines -->
+                <line x1="0" y1="0" x2="0" y2="-400" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="0" x2="346" y2="-200" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" begin="0.5s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="0" x2="346" y2="200" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" begin="1s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="0" x2="0" y2="400" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" begin="1.5s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="0" x2="-346" y2="200" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" begin="2s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="0" x2="-346" y2="-200" stroke="url(#webGradient)" stroke-width="1" opacity="0.6" class="web-line">
+                    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" begin="2.5s" repeatCount="indefinite"/>
+                </line>
+                
+                <!-- Concentric circles -->
+                <circle cx="0" cy="0" r="80" fill="none" stroke="url(#webGradient)" stroke-width="1" opacity="0.4" class="web-circle">
+                    <animate attributeName="r" values="80;85;80" dur="3s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.4;0.8;0.4" dur="3s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="0" r="160" fill="none" stroke="url(#webGradient)" stroke-width="1" opacity="0.3" class="web-circle">
+                    <animate attributeName="r" values="160;165;160" dur="3.5s" begin="0.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3.5s" begin="0.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="0" r="240" fill="none" stroke="url(#webGradient)" stroke-width="1" opacity="0.2" class="web-circle">
+                    <animate attributeName="r" values="240;245;240" dur="4s" begin="1s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.2;0.4;0.2" dur="4s" begin="1s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="0" r="320" fill="none" stroke="url(#webGradient)" stroke-width="1" opacity="0.1" class="web-circle">
+                    <animate attributeName="r" values="320;325;320" dur="4.5s" begin="1.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.1;0.2;0.1" dur="4.5s" begin="1.5s" repeatCount="indefinite"/>
+                </circle>
+            </g>
+            
+            <!-- Animated Spider -->
+            <g class="spider" transform="translate(50%, 50%)">
+                <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="30s" repeatCount="indefinite"/>
+                <circle cx="0" cy="-320" r="4" fill="#0ea5e9" filter="url(#glow)">
+                    <animate attributeName="cy" values="-320;-280;-320" dur="4s" repeatCount="indefinite"/>
+                </circle>
+                <!-- Spider legs -->
+                <g transform="translate(0, -320)">
+                    <line x1="0" y1="0" x2="-8" y2="-6" stroke="#0ea5e9" stroke-width="0.5" opacity="0.8"/>
+                    <line x1="0" y1="0" x2="8" y2="-6" stroke="#0ea5e9" stroke-width="0.5" opacity="0.8"/>
+                    <line x1="0" y1="0" x2="-8" y2="6" stroke="#0ea5e9" stroke-width="0.5" opacity="0.8"/>
+                    <line x1="0" y1="0" x2="8" y2="6" stroke="#0ea5e9" stroke-width="0.5" opacity="0.8"/>
+                </g>
+            </g>
+        </svg>
+        
+        <!-- Floating Web Particles -->
+        <div class="absolute inset-0">
+            <div class="web-particle absolute w-1 h-1 bg-sky-400 rounded-full opacity-60" style="top: 20%; left: 10%;">
+                <animate attributeName="transform" values="translate(0, 0); translate(50px, 30px); translate(0, 0)" dur="8s" repeatCount="indefinite"/>
+            </div>
+            <div class="web-particle absolute w-1 h-1 bg-sky-400 rounded-full opacity-60" style="top: 60%; left: 80%;">
+                <animate attributeName="transform" values="translate(0, 0); translate(-40px, -20px); translate(0, 0)" dur="7s" repeatCount="indefinite"/>
+            </div>
+            <div class="web-particle absolute w-1 h-1 bg-sky-400 rounded-full opacity-60" style="top: 40%; left: 20%;">
+                <animate attributeName="transform" values="translate(0, 0); translate(30px, -40px); translate(0, 0)" dur="9s" repeatCount="indefinite"/>
+            </div>
+            <div class="web-particle absolute w-1 h-1 bg-sky-400 rounded-full opacity-60" style="top: 80%; left: 60%;">
+                <animate attributeName="transform" values="translate(0, 0); translate(-30px, 20px); translate(0, 0)" dur="6s" repeatCount="indefinite"/>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carousel Content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 to-sky-200">
+                    Explore Our Digital Universe
+                </span>
+            </h2>
+            <p class="text-sky-200 text-lg max-w-2xl mx-auto">
+                Journey through our interconnected web of innovation and technology
+            </p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="relative">
+            <!-- Main Carousel -->
+            <div class="carousel-container overflow-hidden rounded-2xl bg-black/30 backdrop-blur-md border border-sky-500/30 shadow-2xl">
+                <div class="carousel-track flex transition-transform duration-500 ease-in-out" id="carouselTrack">
+                    <!-- Slide 1: Web Development -->
+                    <div class="carousel-slide min-w-full">
+                        <div class="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                            <div class="space-y-6">
+                                <div class="inline-flex items-center space-x-2 bg-sky-600/20 backdrop-blur-sm rounded-full px-4 py-2 border border-sky-500/30">
+                                    <i class="fas fa-globe text-sky-400"></i>
+                                    <span class="text-sky-300 font-medium">Web Development</span>
+                                </div>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white">Crafting Digital Experiences</h3>
+                                <p class="text-sky-200 leading-relaxed">
+                                    Master the art of creating stunning, responsive websites and web applications. 
+                                    From frontend design to backend architecture, build the web of tomorrow.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">HTML/CSS</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">JavaScript</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">React</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Node.js</span>
+                                </div>
+                                <button class="px-6 py-3 bg-gradient-to-r from-sky-600 to-sky-500 text-white font-semibold rounded-lg hover:from-sky-500 hover:to-sky-400 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    Explore Projects <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-sky-600/20 blur-3xl rounded-2xl"></div>
+                                <img src="assets/pexels-dkomov-34803997.jpg" alt="Web Development" class="relative rounded-2xl shadow-2xl border border-sky-500/30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: AI & Machine Learning -->
+                    <div class="carousel-slide min-w-full">
+                        <div class="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                            <div class="space-y-6">
+                                <div class="inline-flex items-center space-x-2 bg-sky-600/20 backdrop-blur-sm rounded-full px-4 py-2 border border-sky-500/30">
+                                    <i class="fas fa-brain text-sky-400"></i>
+                                    <span class="text-sky-300 font-medium">AI & Machine Learning</span>
+                                </div>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white">Intelligent Systems</h3>
+                                <p class="text-sky-200 leading-relaxed">
+                                    Dive into the world of artificial intelligence and machine learning. 
+                                    Create smart solutions that learn, adapt, and transform industries.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Python</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">TensorFlow</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Neural Networks</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Computer Vision</span>
+                                </div>
+                                <button class="px-6 py-3 bg-gradient-to-r from-sky-600 to-sky-500 text-white font-semibold rounded-lg hover:from-sky-500 hover:to-sky-400 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    Discover AI <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-sky-600/20 blur-3xl rounded-2xl"></div>
+                                <img src="assets/pexels-kindelmedia-8566464.jpg" alt="AI & ML" class="relative rounded-2xl shadow-2xl border border-sky-500/30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Cybersecurity -->
+                    <div class="carousel-slide min-w-full">
+                        <div class="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                            <div class="space-y-6">
+                                <div class="inline-flex items-center space-x-2 bg-sky-600/20 backdrop-blur-sm rounded-full px-4 py-2 border border-sky-500/30">
+                                    <i class="fas fa-shield-alt text-sky-400"></i>
+                                    <span class="text-sky-300 font-medium">Cybersecurity</span>
+                                </div>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white">Digital Defense</h3>
+                                <p class="text-sky-200 leading-relaxed">
+                                    Protect digital assets and infrastructure from cyber threats. 
+                                    Master ethical hacking, security protocols, and defense strategies.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Ethical Hacking</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Cryptography</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Network Security</span>
+                                </div>
+                                <button class="px-6 py-3 bg-gradient-to-r from-sky-600 to-sky-500 text-white font-semibold rounded-lg hover:from-sky-500 hover:to-sky-400 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    Secure Systems <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-sky-600/20 blur-3xl rounded-2xl"></div>
+                                <img src="assets/pexels-tima-miroshnichenko-5380605.jpg" alt="Cybersecurity" class="relative rounded-2xl shadow-2xl border border-sky-500/30">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Programming -->
+                    <div class="carousel-slide min-w-full">
+                        <div class="grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
+                            <div class="space-y-6">
+                                <div class="inline-flex items-center space-x-2 bg-sky-600/20 backdrop-blur-sm rounded-full px-4 py-2 border border-sky-500/30">
+                                    <i class="fas fa-code text-sky-400"></i>
+                                    <span class="text-sky-300 font-medium">Programming</span>
+                                </div>
+                                <h3 class="text-3xl md:text-4xl font-bold text-white">Code the Future</h3>
+                                <p class="text-sky-200 leading-relaxed">
+                                    Master multiple programming languages and paradigms. 
+                                    From algorithms to software architecture, build robust applications.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Python</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Java</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">C++</span>
+                                    <span class="px-3 py-1 bg-sky-600/30 text-sky-300 rounded-lg text-sm border border-sky-500/30">Algorithms</span>
+                                </div>
+                                <button class="px-6 py-3 bg-gradient-to-r from-sky-600 to-sky-500 text-white font-semibold rounded-lg hover:from-sky-500 hover:to-sky-400 transition-all duration-300 transform hover:scale-105 shadow-lg">
+                                    Start Coding <i class="fas fa-arrow-right ml-2"></i>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <div class="absolute inset-0 bg-sky-600/20 blur-3xl rounded-2xl"></div>
+                                <img src="assets/pexels-kindelmedia-8566470.jpg" alt="Programming" class="relative rounded-2xl shadow-2xl border border-sky-500/30">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carousel Navigation -->
+            <button id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-sky-600/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:bg-sky-500 transition-all duration-300 shadow-lg border border-sky-400/50">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-sky-600/80 backdrop-blur-sm text-white rounded-full flex items-center justify-center hover:bg-sky-500 transition-all duration-300 shadow-lg border border-sky-400/50">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+
+            <!-- Carousel Indicators -->
+            <div class="flex justify-center space-x-2 mt-6">
+                <button class="indicator w-3 h-3 bg-sky-400 rounded-full transition-all duration-300" data-slide="0"></button>
+                <button class="indicator w-3 h-3 bg-sky-400/50 rounded-full transition-all duration-300" data-slide="1"></button>
+                <button class="indicator w-3 h-3 bg-sky-400/50 rounded-full transition-all duration-300" data-slide="2"></button>
+                <button class="indicator w-3 h-3 bg-sky-400/50 rounded-full transition-all duration-300" data-slide="3"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CSS for Spider Web Animation -->
+ 
+
+    <!-- JavaScript for Carousel and Spider Web Interaction -->
+    <script>
+      
+    </script>
+</section>
+
+    <!-- Alumni Section -->
+    <section id="alumni" class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Success Stories</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Our alumni making waves in the tech industry worldwide</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center scroll-animate">
+                    <div class="relative mb-4 group">
+                        <img src="assets/17290719567116.jpg" alt="Alumni" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-sky-600">
+                        <div class="absolute inset-0 w-32 h-32 mx-auto rounded-full bg-sky-600 opacity-0 group-hover:opacity-20 transition"></div>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">John Doe</h3>
+                    <p class="text-sm text-sky-600 font-medium mb-2">Senior Software Engineer</p>
+                    <p class="text-sm text-gray-600 mb-2">TCRA, Tanzania</p>
+                    <div class="flex justify-center space-x-2">
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center scroll-animate" style="animation-delay: 0.1s;">
+                    <div class="relative mb-4 group">
+                        <img src="assets/17295132437906.jpg" alt="Alumni" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-sky-600">
+                        <div class="absolute inset-0 w-32 h-32 mx-auto rounded-full bg-sky-600 opacity-0 group-hover:opacity-20 transition"></div>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">Michael Joseph</h3>
+                    <p class="text-sm text-sky-600 font-medium mb-2">CTO & Co-Founder</p>
+                    <p class="text-sm text-gray-600 mb-2">TechStart Africa</p>
+                    <div class="flex justify-center space-x-2">
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center scroll-animate" style="animation-delay: 0.2s;">
+                    <div class="relative mb-4 group">
+                        <img src="assets/17304643168205.jpg" alt="Alumni" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-sky-600">
+                        <div class="absolute inset-0 w-32 h-32 mx-auto rounded-full bg-sky-600 opacity-0 group-hover:opacity-20 transition"></div>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">John Doe</h3>
+                    <p class="text-sm text-sky-600 font-medium mb-2">Data Science Manager</p>
+                    <p class="text-sm text-gray-600 mb-2">Statistics Bureau, Tanzania</p>
+                    <div class="flex justify-center space-x-2">
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center scroll-animate" style="animation-delay: 0.3s;">
+                    <div class="relative mb-4 group">
+                        <img src="assets/17292669035434.jpg" alt="Alumni" class="w-32 h-32 mx-auto rounded-full object-cover border-4 border-sky-600">
+                        <div class="absolute inset-0 w-32 h-32 mx-auto rounded-full bg-sky-600 opacity-0 group-hover:opacity-20 transition"></div>
+                    </div>
+                    <h3 class="font-bold text-gray-800 mb-1">John Doe</h3>
+                    <p class="text-sm text-sky-600 font-medium mb-2">Cybersecurity Consultant</p>
+                    <p class="text-sm text-gray-600 mb-2">BoT</p>
+                    <div class="flex justify-center space-x-2">
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-sky-600 transition">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-sky-600 hover:bg-sky-700 text-white px-8 py-3 rounded-lg transition transform hover:scale-105">
+                    View All Alumni
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Life Section -->
+    <section id="student-life" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Student Life</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Experience vibrant campus life with numerous activities and opportunities</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate">
+                    <img src="assets/ict competitions1.jpg" alt="Clubs" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-users text-sky-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Clubs & Societies</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Join various tech clubs, coding societies, and innovation hubs to enhance your skills.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Coding Club</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> AI Society</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Cybersecurity Club</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate" style="animation-delay: 0.1s;">
+                    <img src="assets/sports.jpg" alt="Sports" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-running text-green-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Sports & Recreation</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Stay active with our sports facilities and recreational activities.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Basketball Court</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Football Field</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Gym & Fitness Center</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate" style="animation-delay: 0.2s;">
+                    <img src="assets/ict competitions 2.jpg" alt="Events" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-calendar-alt text-purple-600"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Events & Competitions</h3>
+                        </div>
+                        <p class="text-gray-600 mb-4">Participate in hackathons, tech fairs, and coding competitions.</p>
+                        <ul class="space-y-2 text-sm text-gray-600">
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Annual Hackathon</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Tech Innovation Fair</li>
+                            <li><i class="fas fa-check text-sky-600 mr-2"></i> Coding Championships</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+              <!-- STUDENT LIFE SECTION -->
+    <section id="life" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <p class="text-gray-600">Beyond the classroom, we build community, skills, and memories.</p>
+            </div>
+
+            <!-- Horizontal Scroll / Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Big Item -->
+                <div class="md:col-span-2 md:row-span-2 relative group rounded-2xl overflow-hidden h-96 reveal">
+                    <img src="assets/annual meet.jpg" alt="Hackathon" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-bold text-white mb-2">Annual Hackathon</h3>
+                        <p class="text-gray-200 text-sm">48 hours of coding, coffee, and innovation.</p>
+                    </div>
+                </div>
+
+                <!-- Small Item 1 -->
+                <div class="relative group rounded-2xl overflow-hidden h-44 reveal delay-100">
+                    <img src="assets/coding .jpg" alt="Coding Club" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 hover:bg-black/50 transition flex items-center justify-center">
+                        <span class="text-white font-bold border-b-2 border-white pb-1">Coding Clubs</span>
+                    </div>
+                </div>
+
+                <!-- Small Item 2 -->
+                <div class="relative group rounded-2xl overflow-hidden h-44 reveal delay-200">
+                    <img src="assets/PRL-2-scaled-1.jpg" alt="Robotics" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                    <div class="absolute inset-0 bg-black/40 hover:bg-black/50 transition flex items-center justify-center">
+                        <span class="text-white font-bold border-b-2 border-white pb-1">Computer Lab</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+     <!-- RESEARCH SECTION -->
+    <section id="research" class="py-20 bg-blue-900 text-white relative overflow-hidden">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 opacity-10 transform translate-x-1/2 -translate-y-1/2">
+            <i class="fas fa-dna text-[400px]"></i>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">Latest <span class="text-sky-400">Research</span></h2>
+                    <p class="text-gray-300">Our faculty is dedicated to pushing the boundaries of knowledge in Data Science, Cyber Security, and Network Engineering.</p>
+                </div>
+                <button class="mt-6 md:mt-0 border border-sky-400 text-sky-400 px-6 py-2 rounded-full hover:bg-sky-400 hover:text-white transition">View All Publications</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Research 1 -->
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-xl hover:bg-white/10 transition cursor-pointer reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-sky-500 w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-sky-400 text-xs font-bold uppercase tracking-wider">Cyber Security</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2">Blockchain for Academic Credential Verification</h3>
+                            <p class="text-gray-400 text-sm mb-3">Exploring decentralized ledgers to prevent certificate forgery in Tanzanian universities.</p>
+                            <p class="text-xs text-sky-100">By Mr. Lusekelo Kibona & Team</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research 2 -->
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-xl hover:bg-white/10 transition cursor-pointer reveal delay-100">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-purple-500 w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-brain text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-purple-400 text-xs font-bold uppercase tracking-wider">Artificial Intelligence</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2">NLP for Swahili Dialect Processing</h3>
+                            <p class="text-gray-400 text-sm mb-3">Developing robust models for sentiment analysis in various regional Swahili dialects.</p>
+                            <p class="text-xs text-sky-100">By Mr. Randu Karissa</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research 3 -->
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-xl hover:bg-white/10 transition cursor-pointer reveal">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-green-500 w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-network-wired text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-green-400 text-xs font-bold uppercase tracking-wider">Networking</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2">5G Implementation in Rural Tanzania</h3>
+                            <p class="text-gray-400 text-sm mb-3">Challenges and opportunities for deploying next-gen networks in underserved areas.</p>
+                            <p class="text-xs text-sky-100">By Mr. Abdallah Haji Ali</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research 4 -->
+                <div class="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-xl hover:bg-white/10 transition cursor-pointer reveal delay-100">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-orange-500 w-12 h-12 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fas fa-database text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-orange-400 text-xs font-bold uppercase tracking-wider">Data Science</span>
+                            <h3 class="text-xl font-bold mt-1 mb-2">Big Data Analytics for Traffic Management</h3>
+                            <p class="text-gray-400 text-sm mb-3">Using real-time data to optimize traffic flow in Dar es Salaam city center.</p>
+                            <p class="text-xs text-sky-100">By Dani Mfungo (PhD)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+    <!-- News & Events -->
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Latest News & Events</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Stay updated with the latest happenings at Faculty of ICT</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate">
+                    <img src="https://picsum.photos/seed/news1/400/250.jpg" alt="News" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar mr-2"></i>
+                            <span>November 15, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">ICT Innovation Week 2023</h3>
+                        <p class="text-gray-600 mb-4">Join us for a week of innovation, workshops, and showcasing student projects.</p>
+                        <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate" style="animation-delay: 0.1s;">
+                    <img src="assets/PRL-2-scaled-1.jpg" alt="News" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar mr-2"></i>
+                            <span>November 10, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">New AI Lab Inauguration</h3>
+                        <p class="text-gray-600 mb-4">State-of-the-art AI research lab opened to support advanced machine learning projects.</p>
+                        <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <article class="bg-white rounded-xl shadow-lg overflow-hidden card-hover scroll-animate" style="animation-delay: 0.2s;">
+                    <img src="https://picsum.photos/seed/news3/400/250.jpg" alt="News" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center text-sm text-gray-500 mb-3">
+                            <i class="far fa-calendar mr-2"></i>
+                            <span>November 5, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Lorem ipsum dolor sit amet.</h3>
+                        <p class="text-gray-600 mb-4">Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates, assumenda.</p>
+                        <a href="#" class="text-sky-600 hover:text-sky-700 font-medium">
+                            Read More <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-20 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="container mx-auto px-4 text-center relative">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 scroll-animate">Ready to Shape the Future?</h2>
+            <p class="text-xl text-white mb-8 max-w-2xl mx-auto scroll-animate">
+                Join our vibrant community of innovators and technologists. Start your journey with us today.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-animate">
+                <button class="bg-white text-sky-600 hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold transition transform hover:scale-105 shadow-xl">
+                    Apply Now
+                </button>
+                <button class="glass-effect text-white hover:bg-white hover:bg-opacity-20 px-8 py-3 rounded-lg font-semibold transition">
+                    Download Brochure
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 md:py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">We're here to answer your questions and help you start your journey</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div class="scroll-animate">
+                    <form class="bg-white rounded-xl shadow-lg p-8">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-sky-500" required>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-medium mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-sky-500" required>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-sky-500" required>
+                        </div>
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-sky-500" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-lg transition transform hover:scale-105">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="scroll-animate">
+                    <div class="bg-white rounded-xl shadow-lg p-8 h-full">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-sky-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Campus Location</h4>
+                                    <p class="text-gray-600">Ruaha Catholic University, Iringa, Tanzania</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-phone text-sky-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Phone</h4>
+                                    <p class="text-gray-600">+255 123 456 789</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-envelope text-sky-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Email</h4>
+                                    <p class="text-gray-600">ict@rucu.ac.tz</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-sky-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                    <i class="fas fa-clock text-sky-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800 mb-1">Office Hours</h4>
+                                    <p class="text-gray-600">Monday - Friday: 8:00 AM - 5:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-semibold text-gray-800 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-sky-100 rounded-lg flex items-center justify-center hover:bg-sky-600 hover:text-white transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-sky-600 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-laptop-code text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold">Faculty of ICT</h3>
+                            <p class="text-xs text-gray-400">RUCU</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Empowering the next generation of technology leaders through excellence in education and research.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-sky-400 transition">Admissions</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Programs</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Research</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Faculty</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-sky-400 transition">Student Portal</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Library</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Career Services</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">IT Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on news and events</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 px-4 py-2 rounded-l-lg flex-grow text-sm focus:outline-none">
+                        <button class="bg-sky-600 hover:bg-sky-700 px-4 py-2 rounded-r-lg transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2026 Faculty of ICT, Ruaha Catholic University. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-sky-600 hover:bg-sky-700 text-white w-12 h-12 rounded-full shadow-lg transition transform hover:scale-110 opacity-0 pointer-events-none">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+  <script src="index.js"></script>
+   
+</body>
+</html>

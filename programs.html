@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Programs - Faculty of ICT</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        sky: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Effects */
+        .program-card {
+            transition: all 0.3s ease;
+        }
+        .program-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Toast Notification */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+        }
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+   <!-- Top Bar with Social Media and Contacts -->
+    <div class="top-bar py-2 px-4 text-white text-sm bg-sky-600">
+        <div class="container mx-auto flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <span class="hidden sm:inline"><i class="fas fa-phone-alt mr-2 text-gray-50"></i>+255 123 456 789</span>
+                <span class="hidden md:inline"><i class="fas fa-envelope mr-2 text-gray-50"></i>ict@rucu.ac.tz</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="hover:text-sky-400 transition transform hover:scale-110"><i class="fab fa-youtube"></i></a>
+                <span class="hidden lg:inline ml-4 pl-4 border-l border-gray-600">
+                    <i class="fas fa-clock mr-2 text-sky-50"></i>Mon-Fri: 8AM-5PM
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-600 rounded-xl flex items-center justify-center shadow-lg pulse-glow">
+                        <img src="assets/rucuLogo.jpg" class="fas fa-laptop-code text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">Faculty of ICT</h1>
+                        <p class="text-xs text-gray-600">Ruaha Catholic University</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Home
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        About
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                      <a href="staff.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Our Staff
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="programs.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Programs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="clubs.html" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Clubs
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#competitions" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Competitions
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#research" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Research
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-700 hover:text-sky-600 font-medium transition relative group">
+                        Contact
+                        <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <button class="bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white px-6 py-2 rounded-lg font-medium transition transform hover:scale-105 shadow-lg">
+                        RuFPMS Login
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-64 h-full bg-white shadow-xl lg:hidden z-50">
+            <div class="p-4">
+                <button id="closeMobileMenu" class="text-gray-700 mb-8">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+                <div class="space-y-4">
+                    <a href="index.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Home</a>
+                    <a href="#about" class="block text-gray-700 hover:text-sky-600 font-medium py-2">About</a>
+                    <a href="staff.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">OurStaff</a>
+                    <a href="programs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Programs</a>
+                    <a href="clubs.html" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Clubs</a>
+                    <a href="#competitions" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Competitions</a>
+                    <a href="#research" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Research</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-sky-600 font-medium py-2">Contact</a>
+                    <button class="w-full bg-sky-600 hover:bg-sky-700 text-white px-6 py-2 rounded-lg font-medium transition">
+                        RuFPMS Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="space-y-10 pb-20">
+        
+        <!-- BACHELOR DEGREE SECTION -->
+        <section id="bachelor" class="py-16 bg-white relative">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 scroll-animate">
+                    <span class="text-sky-600 font-bold tracking-wider text-sm uppercase mb-2 block">Undergraduate Studies</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Bachelor Degree Programs</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Comprehensive 3-year programs designed to build deep theoretical knowledge and practical expertise.</p>
+                    <div class="w-24 h-1 bg-sky-600 mx-auto rounded-full mt-4"></div>
+                </div>
+
+                <!-- Grid for 2 Items -->
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- BCS -->
+                    <div class="program-card group bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden scroll-animate">
+                        <div class="h-40 bg-gradient-to-r from-slate-800 to-slate-900 relative p-6 flex flex-col justify-end">
+                            <div class="absolute top-4 right-4 bg-sky-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">3 Years</div>
+                            <i class="fas fa-laptop-code text-6xl text-white/10 absolute bottom-[-20px] right-[-20px] transform rotate-12"></i>
+                            <h3 class="text-2xl font-bold text-white relative z-10">BSc. Computer Science</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-4 text-sky-600 text-sm font-semibold">
+                                <i class="fas fa-check-circle"></i> <span>Accredited Programme</span>
+                            </div>
+                            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                                Dive into the mathematical and theoretical foundations of computing. Cover algorithms, data structures, artificial intelligence, and software design principles.
+                            </p>
+                            <div class="mb-6">
+                                <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Key Modules</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Algorithms</span>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Database Systems</span>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">AI & ML</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                                <span class="text-sm font-medium text-gray-700">Entry: Advanced Level/Diploma </span>
+                                <button onclick="showToast('BSc. Computer Science')" class="bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky-700 transition">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BSE -->
+                    <div class="program-card group bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden scroll-animate" style="transition-delay: 0.1s;">
+                        <div class="h-40 bg-gradient-to-r from-sky-600 to-blue-700 relative p-6 flex flex-col justify-end">
+                            <div class="absolute top-4 right-4 bg-white text-sky-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">4 Years</div>
+                            <i class="fas fa-code-branch text-6xl text-white/10 absolute bottom-[-20px] right-[-20px] transform rotate-12"></i>
+                            <h3 class="text-2xl font-bold text-white relative z-10">BSc. Software Engineering</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-4 text-sky-600 text-sm font-semibold">
+                                <i class="fas fa-check-circle"></i> <span>Industry Focused</span>
+                            </div>
+                            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                                Focus on the systematic design, development, and maintenance of software. Learn the full software lifecycle from requirements analysis to deployment.
+                            </p>
+                            <div class="mb-6">
+                                <h4 class="text-xs font-bold text-gray-400 uppercase mb-2">Key Modules</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Web Dev</span>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Mobile Apps</span>
+                                    <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">Cloud Computing</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-gray-100 pt-4">
+                                <span class="text-sm font-medium text-gray-700">Entry: Advanced Level/Diploma</span>
+                                <button onclick="showToast('BSc. Software Engineering')" class="bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky-700 transition">Apply Now</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DIPLOMA SECTION -->
+        <section id="diploma" class="py-16 bg-gray-50 relative">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 scroll-animate">
+                    <div class="mb-4 md:mb-0 text-center md:text-left">
+                        <span class="text-purple-600 font-bold tracking-wider text-sm uppercase mb-2 block">Technical Training</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Diploma Programs</h2>
+                        <div class="w-24 h-1 bg-purple-500 rounded-full mt-2"></div>
+                    </div>
+                    <p class="text-gray-600 max-w-md text-sm">Practical, skills-based programs designed to get you job-ready in 2 years.</p>
+                </div>
+
+                <!-- Grid for 3 Items -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Diploma Data Science -->
+                    <div class="program-card bg-white rounded-xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden scroll-animate">
+                        <div class="h-2 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                                <i class="fas fa-chart-pie text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Diploma in Data Science</h3>
+                            <p class="text-gray-600 text-sm mb-4">Learn to analyze large datasets, visualize data, and derive actionable insights using Python and R.</p>
+                            <ul class="space-y-2 mb-6 text-xs text-gray-500">
+                                <li class="flex items-center"><i class="fas fa-clock mr-2 text-purple-400"></i> Duration: 2 Years</li>
+                                <li class="flex items-center"><i class="fas fa-graduation-cap mr-2 text-purple-400"></i> Entry: O-Level / A-Level</li>
+                            </ul>
+                            <button onclick="showToast('Diploma in Data Science')" class="w-full py-2 border border-purple-200 text-purple-600 rounded-lg text-sm font-medium hover:bg-purple-600 hover:text-white transition">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Diploma Computer Science -->
+                    <div class="program-card bg-white rounded-xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden scroll-animate" style="transition-delay: 0.1s;">
+                        <div class="h-2 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                                <i class="fas fa-desktop text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Diploma in Computer Science</h3>
+                            <p class="text-gray-600 text-sm mb-4">A strong foundation in computer architecture, operating systems, networking, and fundamental programming.</p>
+                            <ul class="space-y-2 mb-6 text-xs text-gray-500">
+                                <li class="flex items-center"><i class="fas fa-clock mr-2 text-purple-400"></i> Duration: 2 Years</li>
+                                <li class="flex items-center"><i class="fas fa-graduation-cap mr-2 text-purple-400"></i> Entry: O-Level / A-Level</li>
+                            </ul>
+                            <button onclick="showToast('Diploma in Computer Science')" class="w-full py-2 border border-purple-200 text-purple-600 rounded-lg text-sm font-medium hover:bg-purple-600 hover:text-white transition">Learn More</button>
+                        </div>
+                    </div>
+
+                    <!-- Diploma Software Engineering -->
+                    <div class="program-card bg-white rounded-xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden scroll-animate" style="transition-delay: 0.2s;">
+                        <div class="h-2 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
+                                <i class="fas fa-layer-group text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Diploma in Software Engineering</h3>
+                            <p class="text-gray-600 text-sm mb-4">Hands-on training in software development methodologies, web technologies, and application testing.</p>
+                            <ul class="space-y-2 mb-6 text-xs text-gray-500">
+                                <li class="flex items-center"><i class="fas fa-clock mr-2 text-purple-400"></i> Duration: 2 Years</li>
+                                <li class="flex items-center"><i class="fas fa-graduation-cap mr-2 text-purple-400"></i> Entry: Certificate / A-Level</li>
+                            </ul>
+                            <button onclick="showToast('Diploma in Software Engineering')" class="w-full py-2 border border-purple-200 text-purple-600 rounded-lg text-sm font-medium hover:bg-purple-600 hover:text-white transition">Learn More</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATE SECTION -->
+        <section id="certificate" class="py-16 bg-white relative">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 scroll-animate">
+                    <div class="mb-4 md:mb-0 text-center md:text-left">
+                        <span class="text-emerald-600 font-bold tracking-wider text-sm uppercase mb-2 block">Short Courses</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">Certificate Programs</h2>
+                        <div class="w-24 h-1 bg-emerald-500 rounded-full mt-2"></div>
+                    </div>
+                    <p class="text-gray-600 max-w-md text-sm">Fast-track your career with 1 Year intensive courses designed for quick entry into the tech workforce.</p>
+                </div>
+
+                <!-- Grid for 3 Items -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Certificate AI -->
+                    <div class="program-card bg-white rounded-xl shadow-sm hover:shadow-lg border border-gray-100 overflow-hidden scroll-animate group">
+                        <div class="h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-800">Certificate in AI & Machine Learning</h3>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-4">An introduction to Machine Learning concepts, Neural Networks, and basic AI model training using Python.</p>
+                            <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-50">
+                                <span class="text-xs font-medium text-gray-500">1 year</span>
+                                <button onclick="showToast('Certificate in AI & Machine Learning')" class="text-emerald-600 text-sm font-medium hover:underline">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate IT -->
+                    <div class="program-card bg-white rounded-xl shadow-sm hover:shadow-lg border border-gray-100 overflow-hidden scroll-animate group" style="transition-delay: 0.1s;">
+                        <div class="h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-800">Certificate in IT </h3>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-4">Essential IT skills including computer fundamentals, office productivity suites, and basic networking concepts.</p>
+                            <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-50">
+                                <span class="text-xs font-medium text-gray-500">1 year</span>
+                                <button onclick="showToast('Certificate in IT')" class="text-emerald-600 text-sm font-medium hover:underline">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate CS -->
+                    <div class="program-card bg-white rounded-xl shadow-sm hover:shadow-lg border border-gray-100 overflow-hidden scroll-animate group" style="transition-delay: 0.2s;">
+                        <div class="h-2 bg-gradient-to-r from-emerald-400 to-teal-500"></div>
+                        <div class="p-6">
+                            <div class="flex items-center gap-4 mb-3">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                                <h3 class="text-lg font-bold text-gray-800">Certificate in Computer Science</h3>
+                            </div>
+                            <p class="text-gray-600 text-xs mb-4">Foundational programming logic, algorithms, and problem-solving techniques to start your coding journey.</p>
+                            <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-50">
+                                <span class="text-xs font-medium text-gray-500">1 year</span>
+                                <button onclick="showToast('Certificate in Computer Science')" class="text-emerald-600 text-sm font-medium hover:underline">Enroll</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action / Admissions -->
+        <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-sky-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
+            
+            <div class="container mx-auto px-4 text-center relative z-10 scroll-animate">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Journey?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-8">Applications for the upcoming academic year are now open. Secure your spot in one of our leading ICT programs today.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="bg-sky-600 hover:bg-sky-500 text-white px-8 py-3 rounded-full font-bold transition shadow-lg">Apply Online</button>
+                    <button class="bg-transparent border border-gray-600 hover:border-white text-white px-8 py-3 rounded-full font-bold transition">Download Prospectus</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4 text-white">
+                        <i class="fas fa-university text-2xl text-sky-500"></i>
+                        <span class="font-bold text-xl">Faculty<span class="text-sky-500">ICT</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Empowering the next generation of tech leaders through excellence in teaching and research.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Programs</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#bachelor" class="hover:text-sky-400 transition">Bachelor Degrees</a></li>
+                        <li><a href="#diploma" class="hover:text-sky-400 transition">Diplomas</a></li>
+                        <li><a href="#certificate" class="hover:text-sky-400 transition">Certificates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Admissions</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-sky-400 transition">How to Apply</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Fees & Funding</a></li>
+                        <li><a href="#" class="hover:text-sky-400 transition">Entry Requirements</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><i class="fas fa-envelope w-5 text-sky-500"></i> admissions@faculty-ict.ac.tz</li>
+                        <li><i class="fas fa-phone w-5 text-sky-500"></i> +255 123 456 789</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 text-center text-sm text-gray-500">
+                &copy; 2026 Faculty of ICT. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- JavaScript logic -->
+    
+    <script src="index.js"></script>
+</body>
+</html>
